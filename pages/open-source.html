@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Source - FD SYSTEM HOLDINGS</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../assets/icon/LogoReduced.jpg" type="image/jpeg">
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <img src="../assets/icon/LogoReduced.jpg" alt="FD System Holdings Logo" class="header-logo">
+    <div class="company-title">FD SYSTEM HOLDINGS</div>
+    <div class="company-address">8 The Green #27082, Dover, DE 19901</div>
+    <h1 class="page-subtitle">Open Source</h1>
+  </header>
+
+  <div class="subpage-nav">
+    <p><a href="../index.html">&lt;&lt; Back to FD System Holdings Home Page</a></p>
+  </div>
+
+  <hr>
+
+  <div class="content-block">
+    <p>
+      FD System Holdings builds and maintains practical software tools, automation scripts, and developer utilities. In support of transparent engineering and community collaboration, we publish select projects openly under permissive licenses on <a href="https://github.com/FD-System-Holdings" target="_blank" rel="noopener noreferrer">GitHub</a>.
+    </p>
+
+    <h2 style="margin-bottom: 8px; font-size: 13pt;">Public Repositories</h2>
+
+    <noscript>
+      <p>JavaScript is required to load the live repository list automatically. You can view all public projects directly at <a href="https://github.com/FD-System-Holdings" target="_blank" rel="noopener noreferrer">github.com/FD-System-Holdings</a>.</p>
+    </noscript>
+
+    <ul id="repo-list" class="directory-list">
+      <li id="repo-status">Loading public repositories from GitHub&hellip;</li>
+    </ul>
+
+    <p style="font-size: 10.5pt; color: #444444; margin-top: 15px;">
+      <em>This directory is populated automatically from the <a href="https://github.com/FD-System-Holdings" target="_blank" rel="noopener noreferrer">FD-System-Holdings</a> GitHub organization.</em>
+    </p>
+  </div>
+
+  <hr>
+
+  <div class="subpage-nav">
+    <p><a href="../index.html">&lt;&lt; Back to FD System Holdings Home Page</a></p>
+  </div>
+
+  <div class="footer-meta">
+    <p>FD System Holdings &bull; 8 The Green #27082, Dover, DE 19901</p>
+    <p>Copyright &copy; 2026 FD System Holdings. All rights reserved. &bull; <a href="privacy-policy.html">Privacy Policy</a></p>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    var ORG = "FD-System-Holdings";
+    var API_URL = "https://api.github.com/orgs/" + ORG + "/repos?type=public&sort=updated&per_page=100";
+    var listEl = document.getElementById("repo-list");
+
+    function setMessage(text, includeFallbackLink) {
+      listEl.textContent = "";
+      var li = document.createElement("li");
+      li.appendChild(document.createTextNode(text));
+      if (includeFallbackLink) {
+        li.appendChild(document.createTextNode(" "));
+        var link = document.createElement("a");
+        link.href = "https://github.com/" + ORG;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View repositories on GitHub";
+        li.appendChild(link);
+        li.appendChild(document.createTextNode("."));
+      }
+      listEl.appendChild(li);
+    }
+
+    var EXCLUDED_REPOS = {
+      ".github": true,
+      "FD-System-Holdings.github.io": true
+    };
+
+    function renderRepos(repos) {
+      var publicRepos = repos.filter(function (repo) {
+        return !repo.private && !EXCLUDED_REPOS[repo.name];
+      });
+
+      if (publicRepos.length === 0) {
+        setMessage("No public repositories are currently listed.", true);
+        return;
+      }
+
+      listEl.textContent = "";
+      publicRepos.forEach(function (repo) {
+        var li = document.createElement("li");
+
+        var titleLink = document.createElement("a");
+        titleLink.href = repo.html_url;
+        titleLink.target = "_blank";
+        titleLink.rel = "noopener noreferrer";
+        titleLink.className = "item-title";
+        titleLink.textContent = repo.name;
+        li.appendChild(titleLink);
+
+        var desc = document.createElement("span");
+        desc.className = "item-desc";
+        desc.textContent = repo.description || "No description provided.";
+        li.appendChild(desc);
+
+        var metaParts = [];
+        if (repo.language) {
+          metaParts.push("Language: " + repo.language);
+        }
+        if (repo.license && repo.license.spdx_id && repo.license.spdx_id !== "NOASSERTION") {
+          metaParts.push("License: " + repo.license.spdx_id);
+        }
+        if (repo.stargazers_count > 0) {
+          metaParts.push("Stars: " + repo.stargazers_count);
+        }
+
+        if (metaParts.length > 0) {
+          var meta = document.createElement("span");
+          meta.className = "item-desc";
+          meta.style.color = "#555555";
+          meta.style.fontSize = "9.5pt";
+          meta.textContent = metaParts.join(" \u2022 ");
+          li.appendChild(meta);
+        }
+
+        listEl.appendChild(li);
+      });
+    }
+
+    fetch(API_URL, {
+      headers: {
+        "Accept": "application/vnd.github+json"
+      }
+    })
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("GitHub API returned status " + response.status);
+        }
+        return response.json();
+      })
+      .then(renderRepos)
+      .catch(function () {
+        setMessage("Unable to load public repositories automatically right now.", true);
+      });
+  })();
+</script>
+
+</body>
+</html>

@@ -28,7 +28,7 @@ Modeled strictly on the minimalist, text-first, high-performance design of [Berk
 │   └── legal/                  # Official governance & policy PDFs
 ├── pages/
 │   ├── founders-message.html   # Founder's Message
-│   ├── governance.html         # Corporate Governance & Ethics
+│   ├── ethics.html             # Corporate Governance & Ethics
 │   ├── partners.html           # Links to Companies We Work With
 │   └── privacy-policy.html     # Website Privacy Policy
 ├── archive/                    # Archived page templates for future use

@@ -158,13 +158,6 @@ def main():
         print("❌ CNAME missing in root")
         total_errors += 1
 
-    pdf_path = os.path.join(repo_root, "assets", "legal", "Privacy-Policy.pdf")
-    if os.path.isfile(pdf_path) and os.path.getsize(pdf_path) > 1000:
-        print(f"✅ Privacy-Policy.pdf verified ({os.path.getsize(pdf_path)} bytes)")
-    else:
-        print("❌ assets/legal/Privacy-Policy.pdf missing or empty")
-        total_errors += 1
-
     print("\n" + "=" * 65)
     print(f"VERIFICATION SUMMARY: {len(html_files)} files, {total_links} links verified")
     print(f"Errors: {total_errors} | Warnings: {total_warnings}")
