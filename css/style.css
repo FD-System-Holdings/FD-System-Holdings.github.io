@@ -53,6 +53,27 @@ h1.company-title, .company-title {
   margin: 3px 0;
 }
 
+.social-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.social-links a:hover,
+.social-links a:active {
+  color: var(--active-color);
+}
+
 h1.page-subtitle, h2.page-subtitle, .page-subtitle {
   font-size: 14pt;
   font-weight: bold;
